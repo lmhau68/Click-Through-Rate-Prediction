@@ -24,19 +24,19 @@
     <form id="predictForm">
         <div class="form-group">
             <label for="time_spent">Thời gian truy cập web mỗi ngày (phút/ngày):</label>
-            <input type="number" id="time_spent" step="any" min="0" max="1440" required value="65">
+            <input type="number" id="time_spent" step="any" min="0" max="1440" required>
         </div>
         <div class="form-group">
             <label for="age">Tuổi:</label>
-            <input type="number" id="age" min="1" max="120" required value="35">
+            <input type="number" id="age" min="1" max="120" required>
         </div>
         <div class="form-group">
             <label for="income">Thu nhập bình quân khu vực ($/năm):</label>
-            <input type="number" id="income" step="any" min="0" required value="60000">
+            <input type="number" id="income" step="any" min="0" required>
         </div>
         <div class="form-group">
             <label for="internet_usage">Mức sử dụng Internet mỗi ngày (phút/ngày):</label>
-            <input type="number" id="internet_usage" step="any" min="0" max="1440" required value="120">
+            <input type="number" id="internet_usage" step="any" min="0" max="1440" required>
         </div>
         <div class="form-group">
             <label for="gender">Giới tính:</label>
@@ -102,9 +102,9 @@ async function handlePredict() {
         }
 
         if (result.status === "success") {
-            const statusText = result.click_prediction === 1 ? "CÓ click quảng cáo" : "KHÔNG click quảng cáo";
+            // Hiển thị xác suất click; màu xanh: dự đoán có click, màu đỏ: dự đoán không click
             box.style.color = result.click_prediction === 1 ? "#28a745" : "#dc3545";
-            box.textContent = `Khách hàng này ${statusText}\n(Xác suất: ${result.probability}%)`;
+            box.textContent = `Xác suất click: ${result.probability}%`;
         } else {
             box.style.color = "red";
             box.textContent = "Lỗi xử lý từ hệ thống!";
